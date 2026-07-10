@@ -1,0 +1,803 @@
+    <!DOCTYPE html>
+    <html lang="ar" dir="rtl">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="description" content="أحمد محمد سليمان - مهندس برمجيات ومطور تطبيقات">
+        <title>أحمد سليمان | Software Engineer</title>
+        <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+        <style>
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+
+            body {
+                font-family: 'Cairo', 'Tajawal', sans-serif;
+                background: #0a0c15;
+                color: #e0e5f0;
+                line-height: 1.6;
+                overflow-x: hidden;
+                position: relative;
+            }
+
+            /* sophisticated animated background with floating orbs */
+            .animated-bg {
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                z-index: -2;
+                background: radial-gradient(circle at 20% 30%, #1b2b4e 0%, transparent 35%),
+                            radial-gradient(circle at 90% 70%, #2d1b4e 0%, transparent 40%),
+                            linear-gradient(145deg, #0a0c15 0%, #13182a 100%);
+            }
+            
+            .animated-bg::before {
+                content: '';
+                position: absolute;
+                width: 100%;
+                height: 100%;
+                background-image: 
+                    radial-gradient(circle at 30% 40%, rgba(6, 182, 212, 0.15) 2px, transparent 2px),
+                    radial-gradient(circle at 70% 55%, rgba(168, 85, 247, 0.15) 3px, transparent 3px),
+                    radial-gradient(circle at 85% 15%, rgba(255, 255, 255, 0.1) 1px, transparent 2px),
+                    radial-gradient(circle at 15% 80%, rgba(6, 182, 212, 0.1) 2px, transparent 3px);
+                background-size: 60px 60px, 80px 80px, 100px 100px, 120px 120px;
+                animation: floatParticles 60s linear infinite;
+                opacity: 0.5;
+            }
+
+            @keyframes floatParticles {
+                0% { transform: translateY(0) translateX(0); }
+                100% { transform: translateY(-80px) translateX(40px); }
+            }
+
+            /* floating orbs (advanced) */
+            .orb {
+                position: fixed;
+                border-radius: 50%;
+                filter: blur(60px);
+                z-index: -1;
+                opacity: 0.25;
+                animation: orbFloat 18s ease-in-out infinite alternate;
+            }
+            .orb-1 {
+                width: 400px;
+                height: 400px;
+                background: #06b6d4;
+                top: -100px;
+                left: -100px;
+            }
+            .orb-2 {
+                width: 500px;
+                height: 500px;
+                background: #a855f7;
+                bottom: -200px;
+                right: -100px;
+                animation-delay: -5s;
+            }
+            .orb-3 {
+                width: 300px;
+                height: 300px;
+                background: #f97316;
+                top: 40%;
+                left: 20%;
+                animation-duration: 24s;
+                opacity: 0.15;
+            }
+            @keyframes orbFloat {
+                0% { transform: translate(0, 0) scale(1); }
+                100% { transform: translate(80px, -50px) scale(1.2); }
+            }
+
+            /* glass panel with shimmer edge */
+            .glass-panel {
+                background: rgba(18, 22, 40, 0.6);
+                backdrop-filter: blur(12px) saturate(200%);
+                -webkit-backdrop-filter: blur(12px) saturate(200%);
+                border: 1px solid rgba(6, 182, 212, 0.18);
+                border-radius: 32px;
+                box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(6, 182, 212, 0.1) inset;
+                transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+                position: relative;
+                overflow: hidden;
+            }
+
+            .glass-panel::after {
+                content: '';
+                position: absolute;
+                top: -2px;
+                left: -2px;
+                right: -2px;
+                bottom: -2px;
+                background: linear-gradient(125deg, rgba(6,182,212,0) 30%, rgba(6,182,212,0.3) 50%, rgba(168,85,247,0.3) 70%, rgba(168,85,247,0) 90%);
+                border-radius: 34px;
+                opacity: 0;
+                transition: opacity 0.8s;
+                pointer-events: none;
+                z-index: 1;
+            }
+
+            .glass-panel:hover::after {
+                opacity: 0.6;
+                animation: shimmer 2.2s infinite;
+            }
+
+            @keyframes shimmer {
+                0% { transform: translateX(-100%) translateY(-100%) rotate(25deg); }
+                100% { transform: translateX(100%) translateY(100%) rotate(25deg); }
+            }
+
+            .hover-lift {
+                transition: transform 0.25s ease, box-shadow 0.3s ease;
+            }
+            .hover-lift:hover {
+                transform: translateY(-8px) scale(1.01);
+                box-shadow: 0 30px 50px -20px #06b6d4b0;
+            }
+
+            /* floating animation */
+            .floating {
+                animation: float 5s ease-in-out infinite;
+            }
+            @keyframes float {
+                0% { transform: translateY(0); }
+                50% { transform: translateY(-12px); }
+                100% { transform: translateY(0); }
+            }
+
+            /* fade in up */
+            .fade-in-up {
+                animation: fadeInUp 0.7s ease forwards;
+                opacity: 0;
+            }
+            @keyframes fadeInUp {
+                0% { opacity: 0; transform: translateY(20px); }
+                100% { opacity: 1; transform: translateY(0); }
+            }
+
+            .gradient-text {
+                background: linear-gradient(135deg, #06b6d4, #a855f7, #f97316);
+                -webkit-background-clip: text;
+                background-clip: text;
+                color: transparent;
+                font-weight: 800;
+                background-size: 200% 200%;
+                animation: gradientShift 6s ease infinite;
+            }
+            @keyframes gradientShift {
+                0% { background-position: 0% 50%; }
+                50% { background-position: 100% 50%; }
+                100% { background-position: 0% 50%; }
+            }
+
+            /* sidebar styling */
+            .sidebar {
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                width: 290px;
+                padding: 2rem 1.2rem;
+                z-index: 1000;
+                transition: transform 0.45s cubic-bezier(0.23, 1, 0.32, 1);
+                max-height: calc(100vh - 40px);
+                overflow-y: auto;
+                scrollbar-width: thin;
+                border: 1px solid rgba(6, 182, 212, 0.2);
+            }
+
+            .sidebar.closed {
+                transform: translateX(calc(100% + 40px));
+            }
+
+            .sidebar-toggle {
+                position: fixed;
+                top: 25px;
+                right: 25px;
+                width: 60px;
+                height: 60px;
+                border-radius: 30px;
+                background: rgba(6, 182, 212, 0.2);
+                backdrop-filter: blur(16px);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 2rem;
+                color: white;
+                cursor: pointer;
+                z-index: 1100;
+                border: 1px solid #06b6d4aa;
+                transition: 0.3s;
+                box-shadow: 0 8px 20px #00000080;
+            }
+            .sidebar-toggle:hover {
+                background: #06b6d4;
+                color: #0a0c15;
+                transform: rotate(90deg) scale(1.1);
+            }
+
+            .profile-image-wrapper {
+                width: 140px;
+                height: 140px;
+                border-radius: 50%;
+                margin: 0 auto 1rem;
+                border: 3px solid #06b6d4;
+                padding: 6px;
+                background: #0f172a;
+                box-shadow: 0 15px 35px -10px #06b6d4;
+            }
+            .profile-image {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                border-radius: 50%;
+                border: 2px solid white;
+                transition: 0.5s;
+                filter: grayscale(20%);
+            }
+            .profile-image:hover {
+                transform: scale(1.08) rotate(2deg);
+                filter: grayscale(0%);
+            }
+
+            .nav-links a {
+                display: flex;
+                align-items: center;
+                gap: 15px;
+                padding: 0.9rem 1.8rem;
+                border-radius: 60px;
+                font-weight: 600;
+                background: rgba(255,255,255,0.02);
+                border: 1px solid transparent;
+                transition: 0.25s;
+                margin: 0.5rem 0;
+                color: #ccd9f0;
+            }
+            .nav-links a i { width: 28px; font-size: 1.4rem; color: #06b6d4; }
+            .nav-links a:hover, .nav-links a.active {
+                background: linear-gradient(145deg, #06b6d440, #a855f740);
+                border-color: #06b6d4aa;
+                color: white;
+                transform: translateX(-6px);
+                box-shadow: 0 8px 18px -8px #06b6d4;
+            }
+
+            .social-links a {
+                width: 48px;
+                height: 48px;
+                border-radius: 50%;
+                background: rgba(255,255,255,0.02);
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                color: #ccd6f0;
+                font-size: 1.9rem;
+                border: 1px solid #06b6d455;
+                transition: 0.25s;
+            }
+            .social-links a:hover {
+                background: #06b6d4;
+                color: #0f172a;
+                transform: translateY(-6px) scale(1.1);
+                box-shadow: 0 10px 20px -5px #a855f7;
+            }
+
+            /* main content */
+            .content-area {
+                margin-right: 330px;
+                padding: 30px 30px 30px 20px;
+                max-width: 1300px;
+                position: relative;
+            }
+
+            @media (max-width: 1100px) {
+                .content-area { margin-right: 20px; }
+                .sidebar { transform: translateX(calc(100% + 40px)); }
+                .sidebar.active { transform: translateX(0); }
+            }
+
+            /* section heading with double line */
+            .section-heading {
+                font-size: 2.8rem;
+                font-weight: 800;
+                position: relative;
+                margin-bottom: 3rem;
+                display: inline-block;
+            }
+            .section-heading::before {
+                content: '';
+                position: absolute;
+                bottom: -15px;
+                right: 0;
+                width: 80px;
+                height: 5px;
+                background: linear-gradient(90deg, #06b6d4, #a855f7);
+                border-radius: 10px;
+                z-index: 2;
+            }
+            .section-heading::after {
+                content: '';
+                position: absolute;
+                bottom: -15px;
+                right: 90px;
+                width: 40px;
+                height: 5px;
+                background: #f97316;
+                border-radius: 10px;
+                opacity: 0.7;
+            }
+
+            /* hero */
+            #hero { min-height: 90vh; display: flex; align-items: center; }
+            .hero-content { max-width: 850px; }
+            .badge {
+                background: #ffffff12;
+                border: 1px solid #06b6d4aa;
+                border-radius: 60px;
+                padding: 0.6rem 2rem;
+                display: inline-block;
+                font-weight: 600;
+                backdrop-filter: blur(8px);
+                box-shadow: 0 5px 15px #00000040;
+            }
+            .heading-title {
+                font-size: 4.5rem;
+                font-weight: 800;
+                line-height: 1.2;
+                text-shadow: 0 5px 15px #00000080;
+            }
+            .hero-tagline {
+                font-size: 1.5rem;
+                color: #cbd5f0;
+                border-right: 5px solid #06b6d4;
+                padding-right: 25px;
+                background: linear-gradient(90deg, transparent, #06b6d410);
+                border-radius: 0 20px 20px 0;
+            }
+
+            .btn-primary, .btn-secondary {
+                padding: 1rem 2.8rem;
+                border-radius: 60px;
+                font-weight: 700;
+                font-size: 1.2rem;
+                display: inline-flex;
+                align-items: center;
+                gap: 12px;
+                border: none;
+                cursor: pointer;
+                text-decoration: none;
+                transition: 0.3s;
+                position: relative;
+                overflow: hidden;
+            }
+            .btn-primary {
+                background: linear-gradient(145deg, #06b6d4, #a855f7);
+                color: #0f172a;
+                box-shadow: 0 10px 25px -5px #a855f7;
+            }
+            .btn-primary:hover {
+                transform: scale(1.05);
+                box-shadow: 0 20px 35px -5px #d48dff;
+            }
+            .btn-secondary {
+                background: transparent;
+                border: 2px solid #06b6d4;
+                color: white;
+            }
+            .btn-secondary:hover {
+                background: #06b6d4;
+                color: #0f172a;
+                border-color: #a855f7;
+            }
+
+            /* about */
+            .about-grid {
+                display: grid;
+                grid-template-columns: 2fr 1.2fr;
+                gap: 30px;
+            }
+            .about-text-card, .about-info-card { padding: 2.2rem; }
+            .info-item {
+                padding: 1.2rem 0;
+                border-bottom: 1px dashed #06b6d455;
+                display: flex;
+                gap: 15px;
+                font-size: 1.1rem;
+            }
+            .info-item strong { min-width: 90px; color: #a0b5f0; }
+
+            /* skills with animated tags */
+            .skills-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+                gap: 25px;
+            }
+            .skill-category { padding: 2rem; }
+            .tag {
+                background: #ffffff10;
+                padding: 0.7rem 1.5rem;
+                border-radius: 50px;
+                border: 1px solid #06b6d466;
+                font-weight: 600;
+                transition: 0.2s;
+                display: inline-block;
+                margin: 5px;
+                backdrop-filter: blur(4px);
+            }
+            .tag:hover {
+                background: #06b6d4;
+                color: #0f172a;
+                border-color: white;
+                transform: scale(1.1) translateY(-3px);
+                box-shadow: 0 10px 20px -8px #a855f7;
+            }
+
+            /* projects card with 3d edge */
+            .projects-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+                gap: 30px;
+            }
+            .project-card { padding: 2.2rem; position: relative; }
+            .project-icon i {
+                font-size: 3.5rem;
+                background: linear-gradient(145deg, #06b6d4, #a855f7);
+                -webkit-background-clip: text;
+                background-clip: text;
+                color: transparent;
+                margin-bottom: 1rem;
+            }
+            .project-link {
+                color: #06b6d4;
+                font-weight: 700;
+                text-decoration: none;
+                gap: 5px;
+                display: inline-flex;
+                align-items: center;
+            }
+            .project-link:hover { gap: 12px; color: #f97316; }
+
+            /* contact form */
+            .contact-grid {
+                display: grid;
+                grid-template-columns: 1.2fr 1.8fr;
+                gap: 35px;
+            }
+            .modern-form input, .modern-form textarea {
+                width: 100%;
+                background: rgba(0,0,0,0.4);
+                border: 1px solid #06b6d455;
+                border-radius: 30px;
+                padding: 1rem 2rem;
+                color: white;
+                font-size: 1rem;
+                backdrop-filter: blur(8px);
+                transition: 0.2s;
+            }
+            .modern-form input:focus, .modern-form textarea:focus {
+                border-color: #a855f7;
+                box-shadow: 0 0 0 5px #a855f730;
+                outline: none;
+            }
+
+            /* typewriter cursor */
+            #typewriter::after {
+                content: '|';
+                font-weight: 300;
+                color: #a855f7;
+                font-size: 2rem;
+                animation: blink 0.8s infinite;
+            }
+            @keyframes blink { 0%,100%{ opacity:1 } 50%{ opacity:0 } }
+
+            /* timeline with glow */
+            .timeline-content { padding: 2rem; border-right: 5px solid #06b6d4; border-radius: 30px; }
+            .timeline-content li::before {
+                content: '✦';
+                color: #f97316;
+                font-size: 1.2rem;
+                margin-left: 8px;
+            }
+
+            footer p { font-size: 1.1rem; }
+        </style>
+    </head>
+    <body>
+        <div class="animated-bg"></div>
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+
+        <div class="sidebar-toggle glass-panel" id="sidebar-toggle">
+            <i class="fas fa-bars"></i>
+        </div>
+
+        <nav class="sidebar glass-panel" id="sidebar">
+            <div class="profile-card">
+                <div class="profile-image-wrapper floating">
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200' viewBox='0 0 200 200'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%' y1='0%' x2='100%' y2='100%'%3E%3Cstop offset='0%' stop-color='%2306b6d4'/%3E%3Cstop offset='100%' stop-color='%23a855f7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='100' cy='100' r='90' fill='%23131a2e' stroke='url(%23g)' stroke-width='5'/%3E%3Ctext x='100' y='135' font-size='80' text-anchor='middle' fill='%23ffffff' font-family='Cairo'%3EA%3C/text%3E%3C/svg%3E" alt="أحمد" class="profile-image">
+                </div>
+                <h2 class="profile-name">أحمد سليمان</h2>
+                <p class="profile-title">Software Engineer<br><span class="gradient-text">Flutter & Full-Stack</span></p>
+            </div>
+            
+            <ul class="nav-links">
+                <li><a href="#hero" class="active"><i class="fas fa-home"></i> الرئيسية</a></li>
+                <li><a href="#about"><i class="fas fa-user-astronaut"></i> عني</a></li>
+                <li><a href="#experience"><i class="fas fa-briefcase"></i> الخبرات</a></li>
+                <li><a href="#skills"><i class="fas fa-code"></i> المهارات</a></li>
+                <li><a href="#projects"><i class="fas fa-rocket"></i> المشاريع</a></li>
+                <li><a href="#contact"><i class="fab fa-whatsapp"></i> تواصل معي</a></li>
+            </ul>
+
+            <div class="social-links">
+                <a href="#" target="_blank" title="GitHub"><i class="fab fa-github"></i></a>
+                <a href="#" target="_blank" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+        </nav>
+
+        <main class="content-area">
+            
+            <section id="hero" class="section">
+    <div class="hero-content">
+        <div class="badge fade-in-up">✨ متاح للتدريب والفرص التقنية ✨</div>
+        <h1 class="heading-title fade-in-up" style="animation-delay: 0.1s;">
+            أهلاً، أنا <span class="gradient-text">أحمد سليمان</span><br>
+            طالب تقنية معلومات ومطور برمجيات
+        </h1>
+        <p class="hero-tagline fade-in-up" style="animation-delay: 0.2s;" id="typewriter">
+            مهتم بتطوير تطبيقات Flutter وبناء أنظمة Backend متكاملة، مع التركيز على كتابة كود منظم وقابل للتطوير وتحسين تجربة المستخدم.
+        </p>
+                    <div class="hero-actions fade-in-up" style="animation-delay: 0.3s;">
+                        <a href="#projects" class="btn-primary">استكشف أعمالي <i class="fas fa-arrow-left"></i></a>
+                        <a href="#" class="btn-secondary" target="_blank"><i class="fas fa-file-download"></i> السيرة الذاتية</a>
+                    </div>
+                </div>
+            </section>
+
+            <div class="about-text-card glass-panel hover-lift">
+    <p>
+        طالب في تخصص تقنية المعلومات، متوقع تخرجه في عام 2026، أمتلك أساسًا علميًا متينًا في هياكل البيانات والخوارزميات، مع خبرة عملية في تطوير تطبيقات الويب والموبايل ضمن بيئات Full-Stack.
+    </p>
+    <p>
+        أمتلك مهارات في تطوير تطبيقات Flutter وربطها بأنظمة Backend بكفاءة، بالإضافة إلى تصميم قواعد البيانات وتحسين أدائها. أسعى لاكتساب خبرة عملية في بيئة احترافية تدعم تطوير مهاراتي والمساهمة في بناء حلول تقنية فعّالة.
+    </p>
+</div>
+                    <div class="about-info-card glass-panel hover-lift">
+                        <div class="info-item"><strong>الموقع:</strong> <span>صنعاء، اليمن</span></div>
+                        <div class="info-item"><strong>الهاتف:</strong> <span dir="ltr">+967 774 642 391</span></div>
+                        <div class="info-item"><strong>البريد:</strong> <span>ahmed@example.com</span></div>
+                        <div class="info-item"><strong>التعليم:</strong> <span>بكالوريوس تقنية معلومات</span></div>
+                    </div>
+                </div>
+            </section>
+            
+            <section id="experience" class="section">
+                <h2 class="section-heading">الخبرات التقنية</h2>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-content glass-panel hover-lift">
+                            <div class="timeline-date gradient-text">📱 تطوير تطبيقات الموبايل</div>
+                            <h3>Mobile Application Developer (Flutter)</h3>
+                            <ul style="list-style: none;">
+                                <li>بناء واجهات مستخدم معقدة متوافقة مع جميع أحجام الشاشات.</li>
+                                <li>إدارة حالة التطبيق باستخدام Provider و Riverpod.</li>
+                                <li>استهلاك واجهات برمجة التطبيقات لمعالجة البيانات.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-content glass-panel hover-lift">
+                            <div class="timeline-date gradient-text">🗄️ هندسة قواعد البيانات</div>
+                            <h3>Database & Backend Developer</h3>
+                            <ul style="list-style: none;">
+                                <li>تصميم قواعد بيانات علائقية خالية من التكرار.</li>
+                                <li>كتابة استعلامات معقدة وتحسين أدائها باستخدام T-SQL و PL/SQL.</li>
+                                <li>تطوير أنظمة سريعة باستخدام Oracle APEX.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="skills" class="section">
+                <h2 class="section-heading">المكدس التقني</h2>
+                <div class="skills-grid">
+                    <div class="skill-category glass-panel hover-lift">
+                        <h3><i class="fas fa-mobile-alt gradient-text"></i> Frontend & Mobile</h3>
+                        <div class="tags">
+                            <span class="tag">Flutter</span><span class="tag">Dart</span>
+                            <span class="tag">JavaScript</span><span class="tag">HTML5/CSS3</span>
+                        </div>
+                    </div>
+                    <div class="skill-category glass-panel hover-lift">
+                        <h3><i class="fas fa-server gradient-text"></i> Backend & Languages</h3>
+                        <div class="tags">
+                            <span class="tag">Python</span><span class="tag">Java</span>
+                            <span class="tag">C#</span><span class="tag">PHP</span>
+                        </div>
+                    </div>
+                    <div class="skill-category glass-panel hover-lift">
+                        <h3><i class="fas fa-database gradient-text"></i> Databases & Tools</h3>
+                        <div class="tags">
+                            <span class="tag">SQL Server</span><span class="tag">Oracle</span>
+                            <span class="tag">Oracle APEX</span><span class="tag">Git</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="projects" class="section">
+                <h2 class="section-heading">المشاريع البارزة</h2>
+                <div class="projects-grid">
+                    <div class="project-card glass-panel hover-lift">
+                        <div class="project-icon"><i class="fas fa-database"></i></div>
+                        <h3>نظام إدارة معلومات الطلاب</h3>
+                        <p class="project-desc">نظام ويب متكامل لإدارة السجلات الأكاديمية. تم تصميم قاعدة البيانات لضمان التكاملية التامة.</p>
+                        <div class="tech-stack-tags" style="margin: 15px 0;">
+                            <span class="tag">Oracle APEX</span><span class="tag">PL/SQL</span>
+                        </div>
+                        <a href="#" class="project-link" target="_blank"><i class="fab fa-github"></i> الكود المصدري</a>
+                    </div>
+                    <div class="project-card glass-panel hover-lift">
+                        <div class="project-icon"><i class="fas fa-utensils"></i></div>
+                        <h3>تطبيق وصفات غذائية ذكي</h3>
+                        <p class="project-desc">تطبيق هاتف يوفر تجربة مستخدم سلسة لتصفح الوصفات. يتضمن ميزات البحث المتقدم.</p>
+                        <div class="tech-stack-tags" style="margin: 15px 0;">
+                            <span class="tag">Flutter</span><span class="tag">Dart</span><span class="tag">REST APIs</span>
+                        </div>
+                        <a href="#" class="project-link" target="_blank"><i class="fab fa-github"></i> الكود المصدري</a>
+                    </div>
+                    <div class="project-card glass-panel hover-lift">
+                        <div class="project-icon"><i class="fas fa-shopping-cart"></i></div>
+                        <h3>منصة تجارة إلكترونية</h3>
+                        <p class="project-desc">منصة تجارية تدعم السلات الديناميكية وإدارة المخزون، بنيت باستخدام MVC.</p>
+                        <div class="tech-stack-tags" style="margin: 15px 0;">
+                            <span class="tag">PHP</span><span class="tag">MySQL</span><span class="tag">JavaScript</span>
+                        </div>
+                        <a href="#" class="project-link" target="_blank"><i class="fab fa-github"></i> الكود المصدري</a>
+                    </div>
+                </div>
+            </section>
+
+            <section id="contact" class="section">
+                <h2 class="section-heading">تواصل معي مباشرة</h2>
+                <div class="contact-grid">
+                    <div class="contact-info glass-panel hover-lift">
+                        <h3>دعنا نبني شيئاً رائعاً معاً 🚀</h3>
+                        <p class="project-desc">سواء كنت تبحث عن مهندس برمجيات لشركتك، أو تحتاج إلى بناء نظام متكامل، أنا متاح للرد على استفساراتك فوراً.</p>
+                        
+                        <div class="contact-methods">
+                            <div class="method-item">
+                                <i class="fas fa-envelope gradient-text" style="font-size:2rem;"></i>
+                                <div>
+                                    <h4>البريد الإلكتروني</h4>
+                                    <span>ahmed@example.com</span>
+                                </div>
+                            </div>
+                            <div class="method-item">
+                                <i class="fas fa-phone-alt gradient-text" style="font-size:2rem;"></i>
+                                <div>
+                                    <h4>الهاتف المباشر</h4>
+                                    <span dir="ltr">+967 774 642 391</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="contact-form-wrapper glass-panel">
+                        <form id="whatsapp-form" class="modern-form">
+                            <div class="form-group">
+                                <label for="sender-name">الاسم / الشركة</label>
+                                <input type="text" id="sender-name" placeholder="مثال: محمد - شركة التقنية" required autocomplete="off">
+                            </div>
+                            <div class="form-group">
+                                <label for="sender-subject">الموضوع</label>
+                                <input type="text" id="sender-subject" placeholder="مثال: طلب مشروع / عرض وظيفي" required autocomplete="off">
+                            </div>
+                            <div class="form-group">
+                                <label for="sender-message">الرسالة</label>
+                                <textarea id="sender-message" rows="5" placeholder="اكتب تفاصيل طلبك هنا..." required></textarea>
+                            </div>
+                            <button type="submit" class="btn-primary w-100" style="width:100%; justify-content:center;">
+                                <i class="fab fa-whatsapp"></i> إرسال عبر واتساب
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+            <footer class="main-footer glass-panel" style="text-align:center; padding:2rem;">
+                <p>&copy; 2026 <strong>أحمد سليمان</strong>. جميع الحقوق محفوظة.</p>
+                <p class="footer-subtitle">تم التطوير بشغف وكود نظيف 💻</p>
+            </footer>
+        </main>
+
+        <script>
+            document.addEventListener('DOMContentLoaded', () => {
+                // Sidebar toggle
+                const toggle = document.getElementById('sidebar-toggle');
+                const sidebar = document.getElementById('sidebar');
+                const icon = toggle.querySelector('i');
+
+                toggle.addEventListener('click', () => {
+                    sidebar.classList.toggle('active');
+                    sidebar.classList.toggle('closed');
+                    if (icon.classList.contains('fa-bars')) {
+                        icon.classList.replace('fa-bars', 'fa-times');
+                    } else {
+                        icon.classList.replace('fa-times', 'fa-bars');
+                    }
+                });
+
+                // close on link click (mobile)
+                document.querySelectorAll('.nav-links a').forEach(link => {
+                    link.addEventListener('click', () => {
+                        if (window.innerWidth <= 1100) {
+                            sidebar.classList.add('closed');
+                            sidebar.classList.remove('active');
+                            icon.classList.replace('fa-times', 'fa-bars');
+                        }
+                    });
+                });
+
+                // Intersection observer for sections
+                const sections = document.querySelectorAll('.section');
+                const navLinks = document.querySelectorAll('.nav-links a');
+
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('reveal');
+                            const currentId = entry.target.getAttribute('id');
+                            navLinks.forEach(link => {
+                                link.classList.remove('active');
+                                if (link.getAttribute('href') === `#${currentId}`) {
+                                    link.classList.add('active');
+                                }
+                            });
+                        }
+                    });
+                }, { threshold: 0.15, rootMargin: "0px" });
+
+                sections.forEach(section => observer.observe(section));
+
+                // WhatsApp form
+                const whatsappForm = document.getElementById('whatsapp-form');
+                if (whatsappForm) {
+                    whatsappForm.addEventListener('submit', function(e) {
+                        e.preventDefault();
+                        const name = document.getElementById('sender-name').value.trim();
+                        const subject = document.getElementById('sender-subject').value.trim();
+                        const message = document.getElementById('sender-message').value.trim();
+                        const whatsappNumber = "967774642391"; //  direct number
+                        const formattedText = `مرحباً أحمد،\n\n*الاسم:* ${name}\n*الموضوع:* ${subject}\n*الرسالة:* ${message}\n\nمن صفحتك الشخصية.`;
+                        const encodedText = encodeURIComponent(formattedText);
+                        window.open(`https://wa.me/${whatsappNumber}?text=${encodedText}`, '_blank');
+                        whatsappForm.reset();
+                    });
+                }
+
+                // simple typewriter (already present)
+                const typeEl = document.getElementById('typewriter');
+                if (typeEl) {
+                    const original = typeEl.textContent.trim();
+                    typeEl.textContent = '';
+                    let i = 0;
+                    function tw() {
+                        if (i < original.length) {
+                            typeEl.textContent += original.charAt(i);
+                            i++;
+                            setTimeout(tw, 40);
+                        }
+                    }
+                    setTimeout(tw, 600);
+                }
+            });
+        </script>
+    </body>
+    </html>
